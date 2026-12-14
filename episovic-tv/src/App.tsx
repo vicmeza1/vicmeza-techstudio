@@ -106,14 +106,8 @@ function colInd(col: ColKey, sort: SortOrder): string {
   return (['oldest', 'za', 'platform-desc'] as SortOrder[]).includes(sort) ? ' ↑' : ' ↓'
 }
 
-function sortKey(s: Series) {
-  // lastWatched = user-controlled watch date; updatedAt = fallback for unseen series
-  return s.lastWatched ?? s.updatedAt ?? ''
-}
-
 function sortItems(items: Series[], order: SortOrder): Series[] {
   return [...items].sort((a, b) => {
-    const ka = sortKey(a), kb = sortKey(b)
     switch (order) {
       case 'recent': {
         const ad = !!a.lastWatched, bd = !!b.lastWatched
@@ -292,9 +286,6 @@ export default function App() {
   const [collapsedSections, setCollapsedSections] = useState<Set<SectionKey>>(
     () => new Set<SectionKey>(loadConfig().collapsedSections ?? ['pendiente'])
   )
-  const [sectionSorts, setSectionSorts] = useState<Partial<Record<SectionKey, SortOrder>>>(
-    () => loadConfig().sectionSorts ?? {}
-  )
   const [sectionOrder, setSectionOrder] = useState<SectionKey[]>(() => config.sectionOrder ?? DEFAULT_ORDER)
   const [dragIdx, setDragIdx] = useState<number | null>(null)
   const [dropIdx, setDropIdx] = useState<number | null>(null)
@@ -350,13 +341,6 @@ export default function App() {
     if (next.has(key)) next.delete(key); else next.add(key)
     setCollapsedSections(next)
     const newConfig = { ...config, collapsedSections: [...next] as SectionKey[] }
-    setConfig(newConfig); saveConfig(newConfig)
-  }
-
-  function updateSectionSort(key: SectionKey, sort: SortOrder) {
-    const next = { ...sectionSorts, [key]: sort }
-    setSectionSorts(next)
-    const newConfig = { ...config, sectionSorts: next }
     setConfig(newConfig); saveConfig(newConfig)
   }
 
