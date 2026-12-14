@@ -39,14 +39,6 @@ export interface ShaderWallpaperProps {
   style?: React.CSSProperties;
 }
 
-const ORDER: ShaderVariant[] = [
-  "liquido",
-  "corriente",
-  "interferencia",
-  "aurora",
-  "cristal",
-];
-
 const VERT =
   "attribute vec2 a_pos; void main(){ gl_Position = vec4(a_pos, 0.0, 1.0); }";
 
